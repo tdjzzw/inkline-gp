@@ -22,13 +22,6 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-const dossier = {
-  title: 'INKLINE GP',
-  hook: 'Drifting paints a wet ink line; any kart riding it gains grip and top speed, so rivals steal your line and an eraser wipes theirs. Ink dries in 12 seconds.',
-  counts: { karts: 8, laps: 3, tracks: 3, cups: 5, inkWetSeconds: 12 },
-};
-console.log(`${dossier.title} — ${dossier.counts.karts} karts × ${dossier.counts.laps} laps × ${dossier.counts.tracks} tracks × ${dossier.counts.cups} cups`);
-
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
